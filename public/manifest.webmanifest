@@ -1,0 +1,12 @@
+{
+  "name": "Karate Wave Breaker",
+  "short_name": "KarateKB",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "orientation": "landscape",
+  "description": "Fast-paced touch fighting game where tap combos, holds, and swipes unleash martial arts attacks across endless enemy waves.",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}

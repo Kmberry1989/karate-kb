@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#101820" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/public/manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <title>Karate Wave Breaker</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="Karate arena"></canvas>
+
+      <section id="overlay-start" class="overlay visible">
+        <div class="panel">
+          <h1>Karate Wave Breaker</h1>
+          <p>Fast touch combat. Tap, hold, and swipe enemies to chain attacks.</p>
+          <ul>
+            <li>Tap / Double Tap / Triple Tap: jab, cross, launcher</li>
+            <li>Swipe Left/Right: sweep kick</li>
+            <li>Swipe Up: flying kick</li>
+            <li>Swipe Down: drop kick</li>
+            <li>Hold 400ms + release: hurricane kick</li>
+            <li>Hold 550ms + swipe up: spin flip ultimate</li>
+          </ul>
+          <button id="start-btn" type="button">Tap to Start</button>
+        </div>
+      </section>
+
+      <section id="overlay-gameover" class="overlay">
+        <div class="panel">
+          <h2>Knocked Out</h2>
+          <p id="gameover-stats"></p>
+          <button id="restart-btn" type="button">Restart Run</button>
+        </div>
+      </section>
+
+      <section id="hud" class="hud">
+        <div class="hud-line">
+          <span id="hud-wave">Wave: 1</span>
+          <span id="hud-score">Score: 0</span>
+          <span id="hud-combo">Combo: x0</span>
+        </div>
+        <div class="hud-line">
+          <span id="hud-player-hp">HP: 100</span>
+          <span id="hud-best">Best: 0</span>
+          <button id="pause-btn" type="button">Pause</button>
+          <button id="mute-btn" type="button">Mute</button>
+        </div>
+      </section>
+
+      <section id="combo-banner" class="combo-banner"></section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
