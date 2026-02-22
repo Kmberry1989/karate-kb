@@ -34,3 +34,25 @@ Original prompt: create a fast-paced easy fighting game for mobile touch devices
 - Added stricter gesture targeting behavior: tap/hold gestures now require enemy targeting, and swipe parsing now captures the first enemy intersected by the swipe line.
 - Added keyboard-action compatibility for automation keys available in the bundled Playwright choreography client (`A`, `B`, arrows, `Enter`).
 - Re-ran tests after final fixes: 14 passing.
+
+## 2026-02-21 - 3D model integration follow-up
+- Confirmed user request to use real GLB assets in-game and replaced the 2D placeholder renderer with a Three.js WebGL renderer in `src/game/renderer.js`.
+- Vendored local Three.js runtime and loader utilities from an existing local node_modules copy into `src/vendor/three/...` to avoid external package download requirements.
+- Added GLB prototype loading for `kyle_karate.glb` + thug models, actor instantiation, camera tracking, per-enemy screen-target projection for touch gestures, and hit-flash material feedback.
+- Applied model axis correction (rotate X by `-PI/2`) so characters stand upright instead of lying down.
+- Updated service-worker cache list/version for vendored Three.js modules.
+- Reduced `preflightAssetAvailability()` to model checks only in `src/main.js` to avoid treating not-yet-converted animation clips as hard runtime noise.
+- Visual validation (Playwright MCP): start screen and gameplay screenshots confirm player/enemy 3D models are rendered in the arena.
+- Skill Playwright client run remains blocked by Chromium launch sandbox restrictions (`mach_port_rendezvous` permission denied), despite successful local server startup.
+- Added localhost-safe service worker behavior (auto-unregister on localhost/127.0.0.1) and cache-busted script URL (`src/main.js?v=3dmodels2`) to prevent stale module caching during dev validation.
+- Browser verification screenshots captured after cache-bust:
+  - Start: `/tmp/karate-start-clean-final.png`
+  - Gameplay: `/tmp/karate-gameplay-clean-final.png`
+
+## 2026-02-22 - FBX animation playback fix
+- Root cause for "animations not playing": `src/game/renderer.js` only created an `AnimationMixer` from model-embedded GLB clips and never loaded the external FBX clips referenced in `src/assets/animationManifest.js`, so `animationClipId` state changes had nothing to bind to.
+- Vendored `FBXLoader` plus required dependencies (`fflate.module.js`, `NURBSCurve.js`, `NURBSUtils.js`) into `src/vendor/three/examples/jsm/...` and patched imports to the local Three.js build.
+- Updated `GameRenderer` to load manifest FBX clips (`assets/animation/*.fbx`), normalize common FBX track binding prefixes (e.g. `Armature|Bone`), cache clips in a shared animation library, and switch/fade actions based on each entity's `animationClipId`.
+- Updated `public/sw.js` cache version and pre-cache entries for the newly vendored loader dependencies to avoid stale module loads after refresh.
+- Validation: `node --check src/game/renderer.js`, `node --check src/vendor/three/examples/jsm/loaders/FBXLoader.js`, `npm run check`, and `npm test` all passed.
+- Runtime visual validation remains blocked in this environment by Playwright MCP Chrome launch failure ("Opening in existing browser session" then exit), so clip-to-rig compatibility still needs local browser confirmation.

@@ -159,6 +159,17 @@ window.__karate_kb = {
 
 async function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
+
+  const isLocalDevHost =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+
+  if (isLocalDevHost) {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(regs.map((reg) => reg.unregister()));
+    return;
+  }
+
   try {
     await navigator.serviceWorker.register('/public/sw.js');
   } catch (error) {
@@ -170,8 +181,7 @@ registerServiceWorker();
 async function preflightAssetAvailability() {
   const checks = [
     modelManifest.player.file,
-    ...modelManifest.enemies.map((enemy) => enemy.file),
-    ...animationManifest.map((anim) => `assets/animation_glb/${anim.outputGlb}`)
+    ...modelManifest.enemies.map((enemy) => enemy.file)
   ];
 
   const missing = [];

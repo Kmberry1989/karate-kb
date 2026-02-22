@@ -50,7 +50,7 @@ Requires Blender CLI (`blender`) on PATH.
 ## Notes
 
 - Models used: `assets/models/kyle_karate.glb`, `assets/models/thug1.glb`, `assets/models/thug2.glb`, `assets/models/thug3.glb`, `assets/models/thug4.glb`.
-- Runtime preflight logs missing converted clips in console until `/assets/animation_glb/*.glb` are generated.
+- Runtime now renders your GLB character/enemy models through local vendored Three.js modules in `src/vendor/three`.
 - Game exposes deterministic automation hooks:
   - `window.render_game_to_text()`
   - `window.advanceTime(ms)`

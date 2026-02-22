@@ -1,8 +1,8 @@
-const CACHE_NAME = 'karate-kb-v1';
+const CACHE_NAME = 'karate-kb-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/src/main.js',
+  '/src/main.js?v=3dmodels2',
   '/src/styles.css',
   '/src/assets/animationManifest.js',
   '/src/assets/modelManifest.js',
@@ -12,6 +12,14 @@ const CORE_ASSETS = [
   '/src/game/renderer.js',
   '/src/game/simulation.js',
   '/src/game/waves.js',
+  '/src/vendor/three/build/three.module.js',
+  '/src/vendor/three/examples/jsm/loaders/GLTFLoader.js',
+  '/src/vendor/three/examples/jsm/loaders/FBXLoader.js',
+  '/src/vendor/three/examples/jsm/libs/fflate.module.js',
+  '/src/vendor/three/examples/jsm/curves/NURBSCurve.js',
+  '/src/vendor/three/examples/jsm/curves/NURBSUtils.js',
+  '/src/vendor/three/examples/jsm/utils/SkeletonUtils.js',
+  '/src/vendor/three/examples/jsm/utils/BufferGeometryUtils.js',
   '/public/manifest.webmanifest'
 ];
 
@@ -34,7 +42,7 @@ self.addEventListener('fetch', (event) => {
       if (cached) return cached;
       return fetch(event.request)
         .then((response) => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
+          if (!response || response.status !== 200) {
             return response;
           }
           const copy = response.clone();
